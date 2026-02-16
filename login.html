@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login - Sistema de Relatórios</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#003366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+}
+
+.login-box{
+    background:#fff;
+    padding:40px;
+    border-radius:8px;
+    width:300px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#003366;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Sistema de Relatórios</h2>
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+</div>
+
+<script>
+function login(){
+    const user = document.getElementById("usuario").value;
+    const pass = document.getElementById("senha").value;
+
+    if(user === "admin" && pass === "1234"){
+        window.location.href = "inicio.html";
+    } else {
+        alert("Usuário ou senha incorretos");
+    }
+}
+</script>
+
+</body>
+</html>
+

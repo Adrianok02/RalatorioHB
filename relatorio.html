@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório de Assistência</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* ================= CAPA ================= */
+.capa {
+    height: 100vh;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.capa img {
+    max-width: 280px;
+    margin-bottom: 10px;
+}
+
+.capa input[type="text"] {
+    border: none;          /* remove todas as linhas */
+    outline: none;         /* remove contorno ao clicar */
+    background: transparent;
+    font-size: 16px;
+    text-align: center;
+    margin: 8px 0;
+    width: 320px;
+}
+
+.capa .titulo {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+/* ================= CABEÇALHO ================= */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    border-bottom: 1px solid #000;
+    background: #fff;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.cabecalho img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* mantém proporção */
+    display: block;
+}
+
+/* ================= RODAPÉ ================= */
+.rodape {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    text-align: center;
+    font-size: 12px;
+    border-top: 1px solid #000;
+    padding-top: 10px;
+    background: #fff;
+}
+
+/* ================= PÁGINAS ================= */
+.pagina {
+    page-break-after: always;
+    padding-top: 100px;   /* maior que a altura do cabeçalho */
+    padding-bottom: 10px;
+}
+
+/* ================= BLOCOS ================= */
+.bloco {
+    text-align: center;
+    margin-bottom: 35px;
+}
+/* ================= NUMERAÇÃO AUTOMÁTICA ================= */
+body {
+    counter-reset: secao;
+}
+
+.secao {
+    counter-increment: secao;
+}
+
+.secao > .titulo::before {
+    content: counter(secao) ". ";
+    font-weight: bold;
+}
+
+.subsecao {
+    counter-reset: subsecao;
+}
+
+.subsecao > .campo {
+    counter-increment: subsecao;
+}
+
+.subsecao > .campo::before {
+    content: counter(secao) "." counter(subsecao) " ";
+    font-weight: bold;
+}
+
+/* ================= CAMPOS ================= */
+.titulo-campo {
+    width: 85%;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 10px auto;
+    display: block;
+}
+
+.campo {
+    width: 85%;
+    padding: 2px;
+    font-size: 15px;
+    margin: 10px auto;
+    display: block;
+    resize: none;        /* não permite redimensionar manual */
+    overflow: hidden;    /* remove barra de rolagem */
+    line-height: 1;
+}
+
+.campo2 {
+    width: 85%;
+    padding: 2px;
+    font-size: 15px;
+    margin: 10px auto;
+    display: block;
+    resize: none;        /* não permite redimensionar manual */
+    overflow: hidden;    /* remove barra de rolagem */
+    min-height: 180px;
+}
+
+/* ================= IMAGENS ================= */
+.upload {
+    margin: 8px 0;
+}
+
+.imagens {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.imagem-item {
+    width: 260px;
+    height: 170px;
+    border: 1px solid #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.imagem-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= IMPRESSÃO ================= */
+@media print {
+    button,
+    input[type="file"] {
+        display: none;
+    }
+
+    .capa input {
+        border: none;
+    }
+}
+
+@media print {
+    .controle-bloco{
+        display:none;
+    }
+}
+
+.cabecalho {
+    display: none; /* NÃO aparece na tela */
+}
+
+/* SOMENTE NA IMPRESSÃO */
+@media print {
+
+    .cabecalho {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100px;
+        border-bottom: 1px solid #000;
+        background: #fff;
+        z-index: 1000;
+        text-align: center;
+    }
+
+    .cabecalho img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pagina {
+        padding-top: 120px; /* espaço para o cabeçalho impresso */
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.menu-navegacao{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #002244;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    z-index: 5000;
+}
+
+.menu-navegacao a{
+    background: #004488;
+    color: #fff;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.menu-navegacao a:hover{
+    background: #0066cc;
+}
+
+/* Espaço para não ficar escondido atrás do menu */
+.pagina{
+    scroll-margin-top: 80px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="menu-navegacao">
+    <a href="#capa">Capa</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#gerador">Gerador</a>
+    <a href="#fornalha">Fornalha</a>
+    <a href="#grelha">Grelha</a>
+    <a href="#sistema-ar">Sistema de Ar</a>
+    <a href="#tiragem">Sistema de Tiragem</a>
+    <a href="#refratario">Refratário</a>
+    <a href="#alimentacao">Sistema de Alimentação</a>
+</div>
+
+<!-- ================= CAPA ================= -->
+<div class="capa" id="capa">
+
+    <img src="imagens/Capa.jpeg" alt="Minha capa">
+
+    <div class="titulo">RELATÓRIO DE INSPEÇÃO</div>
+
+    <input type="text" placeholder      ="CLIENTE:">
+    <input type="text" placeholder="TÉCNICO:">
+    <input type="text" placeholder="CALDEIRA Nº / MODELO:">
+    <input type="text" placeholder="SAT:">
+    <input type="text" placeholder="CIDADE / DATA:">
+</div>
+
+<!-- ================= CABEÇALHO ================= -->
+<div class="cabecalho">
+    <img src="imagens/Logo.jpeg" alt="Minha imagem">
+</div>
+
+<!-- ================= RODAPÉ ================= -->
+
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="pagina" id="objetivo">
+
+    <div class="bloco">
+        <div class="secao">
+        <input class="titulo-campo" type="text" placeholder="Objetivo">
+        <textarea class="campo2" placeholder="Este atendimento tem como objetivo realizar uma avaliação completa das condições de operacionalidade da caldeira, abrangendo tanto avaliação interna quanto o externo, para identificar possíveis fatores que possam comprometer o bom funcionamento, integridade, segurança e desempenho da caldeira. A partir disso, fornecemos ao cliente um diagnóstico detalhado, auxiliando no planejamento estratégico de manutenções e na implementação de melhorias, assegurando o funcionamento seguro, eficiente e confiável do equipamento"></textarea>
+        </div>
+        <input class="titulo-campo" type="text" placeholder="Período da Inspeção">
+        <textarea class="campo auto-ajuste" placeholder="Inspeção realizada no dia 00/00/0000"></textarea>
+    
+
+        <input class="titulo-campo" type="text" placeholder="Características do Equipamento">
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'img1')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="img1"></div>
+        </div>
+    
+         <div class="secao">
+        <input class="titulo-campo" type="text" placeholder="Inspeção e analise das condições fisicas">
+        <textarea class="campo2" placeholder="Neste tópico, serão apresentadas as condições físicas do equipamento, com uma análise detalhada da caldeira, seus acessórios e outros aspectos que possam impactar no seu correto funcionamento. O relatório incluirá recomendações específicas para situações que demandam atenção imediata. Além disso, serão sugeridas ações para questões menos críticas, que, embora requeiram atenção, não impactam no bom funcionamento da caldeira."></textarea>
+    </div>
+
+
+</div>
+
+
+<div class="pagina"id="gerador">
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Gerador">
+        <input class="titulo-campo" type="text" placeholder="Lado da Agua">
+        <textarea class="campo auto-ajuste" placeholder="Tubos do gerador"></textarea>
+        
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto2')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto3')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto2"></div>
+            <div class="imagem-item"><img id="foto3"></div>
+        </div>
+
+        
+        <textarea class="campo auto-ajuste" placeholder="Calha de alimentação"></textarea>
+        
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto4')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto5')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto4"></div>
+            <div class="imagem-item"><img id="foto5"></div>
+        </div>
+
+        <textarea class="campo auto-ajuste" placeholder="Parde inferior do gerador"></textarea>
+
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto6')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto7')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto6"></div>
+            <div class="imagem-item"><img id="foto7"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Lado dos gases">
+        <textarea class="campo auto-ajuste" placeholder="Entrada do 1º Passe"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Saida do 1º Passe"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto10')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto11')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto10"></div>
+            <div class="imagem-item"><img id="foto11"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Entrada do 2º Passe"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto12')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto13')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto12"></div>
+            <div class="imagem-item"><img id="foto13"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 3 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+
+        <textarea class="campo auto-ajuste" placeholder="Saida do 2º Passe"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto14')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto15')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto14"></div>
+            <div class="imagem-item"><img id="foto15"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Portas do gerador e cordas de vedação"></textarea>
+
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto17')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto17')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto16"></div>
+            <div class="imagem-item"><img id="foto17"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Gerador num todo ou outros itens"></textarea>
+
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto18')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto19')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto18"></div>
+            <div class="imagem-item"><img id="foto19"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 4 ================= -->
+<div class="pagina" id="fornalha">
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Fornalha">
+        <textarea class="campo auto-ajuste" placeholder="Paredes da fornalha"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto20')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto21')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto20"></div>
+            <div class="imagem-item"><img id="foto21"></div>
+        </div>
+
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto22')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto23')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto22"></div>
+            <div class="imagem-item"><img id="foto23"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Visor de chama e Coletores"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto24')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto25')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto24"></div>
+            <div class="imagem-item"><img id="foto25"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 5 ================= -->
+<div class="pagina" id="grelha">
+
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Grelha">
+        <textarea class="campo auto-ajuste" placeholder="Tapete da grelha"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Sapatas e arrastadores"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto11')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto11')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Furos das sapadas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 6 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Correntes"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Engrenagens Motoras"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Engrenagens movidas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= PÁGINA 7 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Catraca de acionamento"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Mancais e rolamentos"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Roscas de extração de cinzas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= PÁGINA 8 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Caixas de ar"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Anteparos de cinzas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Unidade hidraulica"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= PÁGINA 9 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Sistema de alimentação">
+        <textarea class="campo auto-ajuste" placeholder="Conjunto"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Parte interna e acionamento"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Combustivel, Umidade "></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 10 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Refratário">
+        <textarea class="campo auto-ajuste" placeholder="Entre Fornalha e Gerador"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Conjunto Alimentador"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Portas de inspeção"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 11 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Paredes e Naris da fornalha"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Fechamento da grelha"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina" id="sistema-ar">
+
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Sistema de ar de combustão">
+        <input class="titulo-campo" type="text" placeholder="Ar primário">
+        <textarea class="campo auto-ajuste" placeholder="Ventilador e rotor"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Damper automatico e aletas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Mancais, rolamentos (Polias e Correias quando aplicavel)"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Danper manuais"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+         <textarea class="campo auto-ajuste" placeholder="Dutos parte externa"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Dutos parte interna"></textarea>
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Ar Secundario">
+        <textarea class="campo auto-ajuste" placeholder="Ventilador e rotor"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Damper automatico e aletas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Mancais, rolamentos (Polias e Correias quando aplicavel)"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Damper manuais"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+         <textarea class="campo auto-ajuste" placeholder="Dutos"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Bicos de ar"></textarea>
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina" id="tiragem">
+
+
+    <div class="bloco">
+        <input class="titulo-campo" type="text" placeholder="Sistema de tiragem">
+        <input class="titulo-campo" type="text" placeholder="Filtro">
+        <textarea class="campo auto-ajuste" placeholder="Filtro parte externa"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Dutos de entrada e saida"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+      <textarea class="campo auto-ajuste" placeholder="Ciclones e elicoides"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PÁGINA 12 ================= -->
+<div class="pagina">
+
+    <div class="bloco">
+        <textarea class="campo auto-ajuste" placeholder="Rosca de extração de cinzas"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto8')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'foto9')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="foto8"></div>
+            <div class="imagem-item"><img id="foto9"></div>
+        </div>
+         <textarea class="campo auto-ajuste" placeholder="Valvula de dupla comporta"></textarea>
+
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+        <textarea class="campo auto-ajuste" placeholder="Geral ou recirculação"></textarea>
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1a')">
+            <input type="file" accept="image/*" onchange="carregarImagem(event,'p1b1b')">
+        </div>
+
+        <div class="imagens">
+            <div class="imagem-item"><img id="p1b1a"></div>
+            <div class="imagem-item"><img id="p1b1b"></div>
+        </div>
+    </div>
+
+</div>
+
+<button onclick="window.print()">Imprimir</button>
+
+
+<script>
+function carregarImagem(event, imgId) {
+    const img = document.getElementById(imgId);
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function ajustarAltura(el) {
+    el.style.height = "auto";
+    el.style.height = el.scrollHeight + "px";
+}
+
+document.addEventListener("input", function (e) {
+    if (e.target.classList.contains("auto-ajuste")) {
+        ajustarAltura(e.target);
+    }
+});
+</script>
+<a href="menu.html" class="btn-menu">☰ Menu</a>
+
+<style>
+.barra-acoes{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 3000;
+}
+
+.btn-acao{
+    background: #003366;
+    color: #fff;
+    padding: 10px 15px;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-acao:hover{
+    background: #005599;
+}
+
+@media print {
+    .barra-acoes{
+        display: none;
+    }
+}
+
+@media print {
+    .menu-navegacao{
+        display: none;
+    }
+}
+</style>
+
+
+</style>
+<script>
+function salvarRelatorio() {
+    const dados = {};
+
+    document.querySelectorAll("input, textarea").forEach((el, index) => {
+        if (el.type === "file") return;
+
+        const chave = el.name || el.placeholder || "campo_" + index;
+        dados[chave + "_" + index] = el.value;
+    });
+
+    fetch("salvar_relatorio.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            dados: dados,
+            html: document.documentElement.outerHTML
+        })
+    })
+    .then(r => r.json())
+    .then(r => {
+        if (r.id) {
+            alert("Relatório salvo com ID: " + r.id);
+        } else {
+            alert("Erro ao salvar");
+            console.log(r);
+        }
+    });
+}
+
+function toggleBloco(id){
+    const bloco = document.getElementById(id);
+    const checkbox = document.getElementById("check-" + id.split("-")[1]);
+
+    if(checkbox.checked){
+        bloco.style.display = "block";
+    } else {
+        bloco.style.display = "none";
+    }
+}
+
+function irPara(id){
+    const elemento = document.getElementById(id);
+    if(elemento){
+        elemento.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+</script>
+</script>
+<button onclick="salvarRelatorio()">💾 Salvar Relatório</button>
+<div class="barra-acoes">
+    <button onclick="window.print()" class="btn-acao">🖨 Imprimir</button>
+    <button onclick="salvarRelatorio()" class="btn-acao">💾 Salvar</button>
+</div>
+</body>
+</html>
